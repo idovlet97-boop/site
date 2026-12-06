@@ -786,3 +786,9 @@ html:not(.js) .scrub .w, html:not(.js) .scrub p { color: var(--ink); }
   /* живые ростки */
   .alive { height: 80vh; min-height: 520px; }
 }
+
+/* Safari на iPhone: адресная строка «парит» поверх страницы — закрываем полосу над меню тёмным фоном */
+html { background: var(--ink); }
+body { background: var(--bg); }
+.nav::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 200px; background: var(--ink); pointer-events: none; }
+.nav { padding-top: env(safe-area-inset-top, 0px); }
