@@ -146,6 +146,7 @@
   const track = $('.grow-track');
   const steps = $$('.steps li'), medias = $$('.grow-right .media'), dots = $$('.grow-right .dots span');
   const dayEl = $('#day');
+  const growStatic = matchMedia('(max-width: 820px)'); // на телефоне шаги — обычные карточки
   let cur = -1;
   const setStep = i => {
     if (i === cur) return;
@@ -160,6 +161,7 @@
     });
   };
   steps.forEach((s, k) => s.addEventListener('click', () => {
+    if (growStatic.matches) return;
     const r = track.getBoundingClientRect();
     scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * ((k + 0.5) / steps.length), behavior: 'smooth' });
   }));
@@ -173,7 +175,7 @@
     ticking = false;
     const vh = innerHeight;
     if (reel) reel.style.transform = `translate3d(${(-scrollY * 0.35).toFixed(1)}px,0,0)`;
-    if (track && steps.length) {
+    if (track && steps.length && !growStatic.matches) {
       const r = track.getBoundingClientRect();
       const p = clamp(-r.top / (r.height - vh));
       setStep(Math.min(steps.length - 1, Math.floor(p * steps.length)));
