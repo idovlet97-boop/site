@@ -821,3 +821,17 @@ body { background: var(--bg); }
   .foot { margin-top: 50px; }
   .cat-hero { padding-top: 70px; }
 }
+
+/* Микрозелень в блюдах — фото-мозаика */
+.dishes-sec { padding-top: clamp(70px, 9vh, 110px); }
+.dishes { columns: 4; column-gap: 18px; }
+.dish { margin: 0 0 18px; break-inside: avoid; border-radius: var(--r); overflow: hidden; box-shadow: var(--sh-hi); background: var(--sage); }
+.dish img { display: block; width: 100%; height: auto; transition: transform 1.2s var(--ease); }
+.dish:hover img { transform: scale(1.04); }
+@media (max-width: 820px) {
+  .dishes-sec { padding-top: 56px; }
+  .dishes { columns: 2; column-gap: 10px; }
+  .dish { margin-bottom: 10px; border-radius: 14px; }
+}
+/* фото ассортимента: карточки с настоящими фото */
+.prod .ph img { object-position: 50% 50%; }
